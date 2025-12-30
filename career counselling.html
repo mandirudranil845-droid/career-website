@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Career Guidance Hub</title>
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:#eef2ff;
+    text-align:center;
+}
+header{
+    background:#1e3a8a;
+    color:white;
+    padding:20px;
+    font-size:30px;
+}
+section{padding:30px;}
+.box{
+    background:white;
+    width:320px;
+    margin:20px auto;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+input,select,button{
+    width:90%;
+    padding:10px;
+    margin:10px 0;
+}
+button{
+    background:#2563eb;
+    color:white;
+    border:none;
+    border-radius:20px;
+    cursor:pointer;
+}
+footer{
+    background:#1e3a8a;
+    color:white;
+    padding:10px;
+    position:fixed;
+    bottom:0;
+    width:100%;
+}
+.creator{
+    font-size:14px;
+    margin-top:10px;
+    color:#334155;
+}
+</style>
+</head>
+
+<body>
+
+<header>🎓 Career Guidance Hub</header>
+
+<section>
+
+<div class="box">
+<h2>Welcome to Rudranil's Career Counselling Website</h2>
+<p class="creator">Created by Rudranil</p>
+
+<input id="name" placeholder="Your Name">
+<select id="interest">
+    <option value="">Choose Interest</option>
+    <option value="science">Science & Technology</option>
+    <option value="commerce">Commerce & Business</option>
+    <option value="arts">Arts & Humanities</option>
+    <option value="sports">Sports</option>
+</select>
+<button onclick="suggest()">Get Career Suggestion</button>
+</div>
+
+<div class="box" id="result" style="display:none;"></div>
+
+</section>
+
+<footer>© 2025 Rudranil</footer>
+
+<script>
+function suggest(){
+    var name = document.getElementById("name").value;
+    var interest = document.getElementById("interest").value;
+    var result = document.getElementById("result");
+
+    if(name=="" || interest==""){
+        alert("Please fill all details");
+        return;
+    }
+
+    var message="";
+
+    if(interest=="science"){
+        message="Hi "+name+"! Recommended Careers:<br>Doctor, Engineer, Scientist, Data Analyst, AI Developer";
+    }
+    if(interest=="commerce"){
+        message="Hi "+name+"! Recommended Careers:<br>Chartered Accountant, Business Manager, Banker, Entrepreneur";
+    }
+    if(interest=="arts"){
+        message="Hi "+name+"! Recommended Careers:<br>Teacher, Journalist, Lawyer, Designer, Psychologist";
+    }
+    if(interest=="sports"){
+        message="Hi "+name+"! Recommended Careers:<br>Professional Athlete, Coach, Sports Trainer, Physiotherapist";
+    }
+
+    result.innerHTML = message;
+    result.style.display = "block";
+}
+</script>
+
+</body>
+</html>
+
